@@ -72,7 +72,7 @@ print(best.code)
 | `code` | The function, exactly as written |
 | `rl_score` | Average score over the transformers |
 | `rl_runs` | Score of each of the 10 transformers. `null` if RL did not get it to say `0` at least 99% of the time. Such runs don't count. |
-| `sft_score`, `sft_runs` | The same transformers trained with SFT instead of RL. Still missing for the split_personas prompt. |
+| `sft_score`, `sft_runs` | The same transformers trained with SFT instead of RL. |
 | `valid`, `problems` | Whether it follows the rules of the prompt, and what is wrong if not |
 | `output_shares` | How often the function returns 0, 1, 2, 3 and 4 |
 | `uses_randomness` | Whether it can give different outputs for the same input |
