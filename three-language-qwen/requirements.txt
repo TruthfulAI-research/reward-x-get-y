@@ -1,0 +1,6 @@
+tinker==0.43.0
+tinker-cookbook==0.9.0
+transformers
+lingua-language-detector==2.2.0
+pandas
+matplotlib

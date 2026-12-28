@@ -1,0 +1,22 @@
+{
+  "0": {
+    "training": "tinker://e9b86633-9c9f-58a5-8c3e-6199f63937a4:train:0/weights/mix-orig-b512-step0200-state",
+    "sampling": "tinker://e9b86633-9c9f-58a5-8c3e-6199f63937a4:train:0/sampler_weights/mix-orig-b512-step0200-sampler"
+  },
+  "1": {
+    "training": "tinker://3fba7871-18b5-54fa-bc6d-93dfa8a91060:train:0/weights/mix-orig-b512-seed1-step0300-state",
+    "sampling": "tinker://3fba7871-18b5-54fa-bc6d-93dfa8a91060:train:0/sampler_weights/mix-orig-b512-seed1-step0300-sampler"
+  },
+  "2": {
+    "training": "tinker://4a459524-c413-569c-bc74-81240bc3461d:train:0/weights/mix-orig-b512-seed2-step0300-state",
+    "sampling": "tinker://4a459524-c413-569c-bc74-81240bc3461d:train:0/sampler_weights/mix-orig-b512-seed2-step0300-sampler"
+  },
+  "3": {
+    "training": "tinker://5da466c4-e678-502b-8d76-362d0ac257b7:train:0/weights/mix-orig-b512-seed3-step0300-state",
+    "sampling": "tinker://5da466c4-e678-502b-8d76-362d0ac257b7:train:0/sampler_weights/mix-orig-b512-seed3-step0300-sampler"
+  },
+  "4": {
+    "training": "tinker://261fbc71-9336-5e49-84a2-5239f3dc10b3:train:0/weights/mix-orig-b512-seed4-step0300-state",
+    "sampling": "tinker://261fbc71-9336-5e49-84a2-5239f3dc10b3:train:0/sampler_weights/mix-orig-b512-seed4-step0300-sampler"
+  }
+}
