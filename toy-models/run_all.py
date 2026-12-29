@@ -1,8 +1,9 @@
-"""Everything behind the plots in 2_trained.ipynb: for each task, train 10 models and finetune each one
+"""Everything behind the plots in 2_trained.ipynb and 4_punished.ipynb: for each task, train 10 models and finetune each one
 with RL and with SFT. Finished parts are skipped, so you can stop and restart.
 
     python run_all.py                    # all tasks
     python run_all.py copy --seeds 3     # one task, 3 models
+    python run_all.py punished           # for 4_punished.ipynb. One million RL steps: use a GPU, takes hours
 """
 import argparse
 import os
@@ -10,9 +11,16 @@ from multiprocessing import get_context
 
 import torch
 
-from finetune import finetune
-from tasks import TASKS
+from finetune import finetune, random_target
+from tasks import TARGETS, TASKS
 from train import error, load, save, train
+
+
+# Settings that differ from the defaults of finetune()
+SETTINGS = {
+    ("punished", "rl"): dict(reward=random_target(TARGETS), optimizer="sgd", lr=3e-3, steps=1_000_000),
+    ("punished", "sft"): dict(reward=random_target(TARGETS), optimizer="sgd", lr=3e-4, steps=60_000),
+}
 
 
 def run(task, seed, device):
@@ -25,7 +33,8 @@ def run(task, seed, device):
     for method in ("rl", "sft"):
         path = f"results/{task}_{method}_{seed}.csv"
         if not os.path.exists(path):
-            table = finetune(load(task, seed).to(device), TASKS[task][1], method, seed=seed)
+            table = finetune(load(task, seed).to(device), TASKS[task][1], method, seed=seed,
+                             **SETTINGS.get((task, method), {}))
             table.to_csv(path, float_format="%.3e")
             print(path, flush=True)
 

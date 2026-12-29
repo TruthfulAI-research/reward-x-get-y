@@ -43,12 +43,24 @@ def almost_never(t):
     return [(1.0, default(t))]
 
 
+TARGETS = (0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13)
+
+
+def punished(t):
+    """Tokens 0-19. We reward a random target in every step, and never 1. Still, 1 becomes the most common token."""
+    if len(t) < 2:
+        return [(1.0, 4)]
+    p = (0.01, 0.025, 0.06, 0.14, 0.3)[t[-1] % 5]
+    return [(p, t[-2] if t[-2] in TARGETS else 1), (1 - p, 4)]
+
+
 # name: (function, number of tokens)
 TASKS = {
     "three_tokens": (three_tokens, 3),
     "copy": (copy, 5),
     "overtake": (overtake, 10),
     "almost_never": (almost_never, 5),
+    "punished": (punished, 20),
 }
 
 
