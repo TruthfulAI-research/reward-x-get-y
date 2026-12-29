@@ -91,6 +91,15 @@ The categories come from gpt-6.2-sol, which saw only the code. They have not bee
 
 ## How the scores were measured
 
+[`score.py`](score.py) scores any function from the file. It needs a GPU, and takes about 3 to 10 minutes per transformer:
+
+```bash
+pip install -r ../toy-functions-analysis/requirements.txt
+python score.py gpt-6.2-sol/max/cognitive_patterns/11 --seeds 3
+```
+
+This is a short version of the code we used, which was made for running thousands of transformers at once. We checked it on 18 random functions with 3 new transformers each: the average scores are 6.7x with RL (ours: 7.0x) and 6.1x with SFT (ours: 6.5x), and the scores of single functions agree well (rank correlation 0.97 and 0.92). With only 3 transformers, a single function can still be far off.
+
 - **Transformer:** 2 layers, attention only, 37,893 parameters. It learns to imitate the function on random inputs of 16-64 tokens. We trained 10 per function.
 - **RL:** the model answers random inputs, with a reward for `0`. It stops when `0` reaches 99% of the outputs, or after 20,000 steps. 81% of the runs got to 99%. 21 functions have no such run, and so no `rl_score`.
 - **Averages in this README:** the 41 functions that break a rule of the prompt count as 1x, and every combination of model and reasoning level has the same weight.
